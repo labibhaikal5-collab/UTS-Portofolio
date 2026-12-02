@@ -1,0 +1,50 @@
+{
+  "nama": "Achmad Labib Haikal Ilyasin",
+  "panggilan": "Haikal",
+  "profesi": "Creative Enthusiast",
+  "deskripsi": "Saya merupakan mahasiswa Informatika yang tengah menempuh pendidikan tinggi di salah satu Kampus swasta di Yogyakarta. Ketertarikan saya dengan dunia digital membawa saya masuk ke jurusan Informatika, selain itu saya juga memiliki ketertarikan yang tinggi dalam bidang kreatif karna disitu saya bebas mengekspresikan diri saya ke dalam sebuah desain.",
+  "projects": [
+    {
+      "period": "2024 - 2025",
+      "name": "\"Kosong\"",
+      "description": "Karya film pendek yang dibuat sebagai tugas akhir di sekolah sebagai syarat kelulusan."
+    },
+    {
+      "period": "2023 - 2024",
+      "name": "\"Jiwa Kami\"",
+      "description": "Film pendek tentang jasa seorang guru; terlibat sebagai audioman dan pemeran pendukung."
+    },
+    {
+      "period": "2023 - 2024",
+      "name": "Tim Kreatif Sekolah",
+      "description": "Perkumpulan siswa untuk proyek kreatif; bertugas di divisi animasi."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Graphic Designer",
+      "description": "Terbiasa menggunakan CorelDraw, Adobe Photoshop, dan Canva.",
+      "level": 80
+    },
+    {
+      "name": "Video Editing",
+      "description": "Menggunakan software CapCut, dan juga menggunakan Adobe Premier. Dan pernah tergabung dalam projek Short Movie di sekolah.",
+      "level": 70
+    },
+    {
+      "name": "Content Writer",
+      "description": "Beberapa kali menulis naskah Film Pendek untuk kebutuhan tugas dan juga pernah menulis naskah untuk Tugas Akhir di sekolah.",
+      "level": 65
+    },
+    {
+      "name": "Photography",
+      "description": "Memiliki pengetahuan mendasar tentang segitiga exposure dan juga paham teknik angle dan shot kamera.",
+      "level": 55
+    },
+    {
+      "name": "Junior Web Developer",
+      "description": "Sudah tau dan paham tentang pembuatan website tapi tidak terlalu jago, dan akan terus belajar.",
+      "level": 25
+    }
+  ]
+}

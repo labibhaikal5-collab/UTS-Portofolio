@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.panggilan }} Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" >
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <a href="#home" class="brand" aria-label="{{ data.panggilan }} logo">
+          <span>{{ data.panggilan }}</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Primary Navigation">
+          <a href="#home" class="sidebar-link active">Home</a>
+          <a href="#about" class="sidebar-link">About</a>
+          <a href="#projects" class="sidebar-link">Projects</a>
+          <a href="#skills" class="sidebar-link">Skills</a>
+          <a href="#contact" class="sidebar-link">Contact</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Copyright &copy; 2026 {{ data.panggilan }}.<br />All rights reserved.</p>
+        </div>
+      </div>
+    </aside>
+
+    <button class="mobile-menu" id="mobile-menu" aria-expanded="false">
+      <span class="mobile-menu-line"></span>
+      <span class="mobile-menu-line"></span>
+      <span class="mobile-menu-line"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <main class="main-content">
+      <section id="home" class="section hero">
+        <div class="hero-background" aria-hidden="true">
+          <span class="hero-orb hero-orb-1"></span>
+          <span class="hero-orb hero-orb-2"></span>
+          <span class="hero-grid"></span>
+        </div>
+
+        <div class="hero-content" data-animate="fade-right">
+          <p class="section-label">Home</p>
+          <h1 class="hero-title">My name is <span>{{ data.nama }}</span></h1>
+          <p class="hero-subtitle" data-animate="fade-up" style="transition-delay: 0.1s">
+            {{ data.profesi }}.
+          </p>
+
+          <div class="hero-actions" data-animate="fade-up" style="transition-delay: 0.2s">
+            <a href="#contact" class="button button-primary">
+              Let's talk with me
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="hero-meta-icon">&#9742;</span>
+              <span>+33 999 000 07</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-icon">&#9993;</span>
+              <span>labibhaikal5@gmail.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="photo-card">
+            <img src="{{ url_for('static', filename='aset/home.png') }}" alt="Hero image" class="hero-image" />
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="about-intro">
+          <p class="section-label">Hello</p>
+          <h2 class="section-title">About me</h2>
+        </div>
+
+        <div class="about-content">
+          <div class="photo-card">
+            <img src="{{ url_for('static', filename='aset/about.png') }}" alt="{{ data.panggilan }}" class="about-image" />
+          </div>
+
+          <div class="about-details">
+            <h3>{{ data.nama }}</h3>
+            <p class="about-role">{{ data.profesi }}.</p>
+            <p class="about-text">
+              {{ data.deskripsi }}
+            </p>
+            <a href="{{ url_for('static', filename='aset/CV LABIB HAIKAL .pdf') }}" class="button button-ghost">
+              Download CV
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <blockquote class="about-quote">
+          <p>"Berjalan tak sperti rencana adalah jalan yang sudah biasa, dan jalan satu-satunya jalani sebaik kau bisa."</p>
+          -Gas fstvlst-
+        </blockquote>
+      </section>
+
+      <section id="projects" class="section projects">
+        <div class="projects-header">
+          <p class="section-label">Projects</p>
+          <h2 class="section-title">My Projects</h2>
+          <p class="projects-text">
+            Beberapa karya dan juga projek yang pernah saya kerjakan.
+          </p>
+        </div>
+
+        <ul class="projects-timeline">
+          {% for project in data.projects %}
+          <li>
+            <span class="projects-time">{{ project.period }}</span>
+            <h3>{{ project.name }}</h3>
+            <span class="projects-company">- {{ project.description }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="skills" class="section skills">
+        <div class="skills-header">
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">My Specialties</h2>
+        </div>
+
+        <div class="skills-list">
+          {% for skill in data.skills %}
+          <article class="skills-item {% if loop.index0 == 0 %}skills-item-accent{% endif %}">
+            <div>
+              <h3>{{ skill.name }}</h3>
+              <p>{{ skill.description }}</p>
+            </div>
+            <span class="skills-percent" style="--level: {{ skill.level }}">{{ skill.level }}%</span>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Hubungi saya</h2>
+            <address>Nogotirto, Gamping, Sleman Daerah Istimewa Yogyakarta, Indonesia.</address>
+            <telp>+33 999 000 07</telp>
+            
+            <div class="contact-links">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=labibhaikal5@gmail.com&su=Pesan%20dari%20Portofolio%20Haikal" class="button button-ghost" target="_blank" rel="noopener">            
+                Email
+                <span aria-hidden="true">&nearr;</span>
+              </a>              
+              <a href="https://github.com/labibhaikal5-collab" class="button button-ghost" target="_blank" rel="noopener">
+                GitHub
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+              <a href="https://www.instagram.com/hikeall__/" class="button button-ghost" target="_blank" rel="noopener">
+                Instagram
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form">
+            <h3>Kirim pesanmu</h3>
+            <div class="contact-row">
+              <label>
+                <span>Nama</span>
+                <input type="text" name="name" placeholder="Haikal gtg" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="haikalgtg@ugm.ac.id" />
+              </label>
+            </div>
+
+            <div class="contact-message">
+              <label>
+                <span>Pesan</span>
+                <textarea name="message" placeholder="Message"></textarea>
+              </label>
+            </div>
+
+            <label class="contact-file">
+              <span>Attach file</span>
+              <input type="file" name="attachment" />
+            </label>
+
+            <button type="submit" class="button button-primary">
+              Submit now
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
